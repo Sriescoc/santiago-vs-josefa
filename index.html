@@ -176,6 +176,40 @@
   @media (prefers-reduced-motion: reduce){.cdrum span{animation:none;height:22px}.final.suspense .ctag{animation:none}}
   @keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
 
+  /* ---------- portada ---------- */
+  .wrap[hidden],#gate[hidden]{display:none}
+  #gate{max-width:520px;margin:0 auto}
+  .poster{position:relative;overflow:hidden;border-radius:26px;padding:16px 16px 20px;color:#fff;text-align:center;
+    background:radial-gradient(85% 62% at 50% 6%,#2C313C 0%,#16181D 60%,#0D0F13 100%);
+    border:1px solid #23262E;box-shadow:0 18px 40px rgba(15,17,22,.3);
+    display:flex;flex-direction:column;justify-content:space-between;min-height:432px}
+  .poster::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,211,77,.2);border-radius:19px;pointer-events:none}
+  .posterPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .poster.has-img .posterArt{display:none}
+  .pkicker{position:relative;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#FFD34D;font-weight:800}
+  .posterArt{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 0 4px}
+  .posterArt svg{width:100%;max-width:300px;height:auto;overflow:visible}
+  .ptitle{position:relative;margin:0;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .ptitle .a{display:block;font-size:33px;color:#93B2FF}
+  .ptitle .vs{display:block;font-size:14px;letter-spacing:.42em;color:#8E8C99;font-weight:800;margin:7px 0 6px;text-indent:.42em}
+  .ptitle .b{display:block;font-size:33px;color:#FF93AC}
+  .psub{position:relative;margin:12px 0 0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#AFAAA2;font-weight:700}
+
+  .lock{margin:13px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 8px 22px rgba(20,20,25,.06)}
+  .lklab{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 8px}
+  .lkrow{display:flex;gap:8px}
+  .lkin{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid var(--line);background:#FCFAF6;padding:0 12px;
+    font-family:inherit;font-size:19px;font-weight:700;letter-spacing:.34em;color:var(--ink);text-align:center}
+  .lkin::placeholder{color:#C9C3B8;letter-spacing:.3em}
+  .lkin:focus{outline:none;border-color:var(--s);box-shadow:0 0 0 3px rgba(43,92,246,.13)}
+  .lkbtn{height:50px;padding:0 18px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800}
+  .lkerr{margin:9px 2px 0;font-size:12.5px;color:var(--j);font-weight:700}
+  .lkerr[hidden]{display:none}
+  .lock.bad{animation:badshake .42s cubic-bezier(.36,.07,.19,.97)}
+  .lock.bad .lkin{border-color:var(--j);background:#FFF6F7}
+  @keyframes badshake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  #app.reveal{animation:fadeUp .32s ease-out both}
+
   footer{margin-top:16px;text-align:center}
   .ghost{background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:12px;height:38px;padding:0 15px;font-family:inherit;font-size:12.5px;font-weight:700}
   .hint{font-size:11px;color:var(--muted);margin:10px auto 0;max-width:340px;line-height:1.5}
@@ -193,7 +227,48 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate">
+  <section class="poster" id="poster">
+    
+    <div class="pkicker">12 pruebas &middot; 1 punto cada una</div>
+    <div class="posterArt" aria-hidden="true">
+      <svg viewBox="0 0 300 160" role="presentation">
+        <ellipse cx="150" cy="150" rx="118" ry="7" fill="rgba(255,255,255,.06)"/>
+        <g stroke="#93B2FF" stroke-width="4.5" stroke-linecap="round" fill="none">
+          <circle cx="88" cy="38" r="12"/>
+          <path d="M88 50v50"/>
+          <path d="M88 100l-15 37M88 100l16 37"/>
+          <path d="M88 62l-21 13"/>
+          <path d="M88 62l18-12"/>
+        </g>
+        <circle cx="63" cy="77" r="9.5" fill="#93B2FF"/>
+        <circle cx="112" cy="45" r="10.5" fill="#93B2FF"/>
+        <g stroke="#FF93AC" stroke-width="4.5" stroke-linecap="round" fill="none">
+          <circle cx="212" cy="38" r="12"/>
+          <path d="M212 50v50"/>
+          <path d="M212 100l-16 37M212 100l15 37"/>
+          <path d="M212 62l21 13"/>
+          <path d="M212 62l-18-12"/>
+        </g>
+        <circle cx="237" cy="77" r="9.5" fill="#FF93AC"/>
+        <circle cx="188" cy="45" r="10.5" fill="#FF93AC"/>
+      </svg>
+    </div>
+    <h1 class="ptitle"><span class="a">Santiago</span><span class="vs">vs</span><span class="b">Josefa</span></h1>
+    <div class="psub">Solo uno se lleva la noche</div>
+  </section>
+
+  <form class="lock" id="lock" autocomplete="off">
+    <label class="lklab" for="pin">Clave de entrada</label>
+    <div class="lkrow">
+      <input class="lkin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="····" aria-label="Clave de entrada">
+      <button class="lkbtn" type="submit">Entrar</button>
+    </div>
+    <p class="lkerr" id="lkErr" hidden>Clave incorrecta. Intenta otra vez.</p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
   <header>
     <div class="kicker">Competencia casera</div>
     <h1>Santiago <span class="vs">vs</span> Josefa</h1>
@@ -831,7 +906,53 @@
     window.scrollTo({top: Math.max(0, card.getBoundingClientRect().top + window.scrollY - 120), behavior: reduced ? "auto" : "smooth"});
   });
 
+  // ---------- portada + clave ----------
+  var GATE_KEY = "svj-unlocked";
+  var PIN = 0x7B5;
+
+  function openApp(instant){
+    var g = document.getElementById("gate"), app = document.getElementById("app");
+    if (g) g.hidden = true;
+    if (app) {
+      app.hidden = false;
+      if (!instant) {
+        app.classList.remove("reveal");
+        void app.offsetWidth;
+        app.classList.add("reveal");
+      }
+    }
+  }
+
+  (function(){
+    var lock = document.getElementById("lock"), inp = document.getElementById("pin"), err = document.getElementById("lkErr");
+    if (!lock) return;
+    lock.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var v = (inp.value || "").replace(/\D/g, "");
+      if (v && parseInt(v, 10) === PIN) {
+        try { localStorage.setItem(GATE_KEY, "1"); } catch (e) {}
+        err.hidden = true;
+        lock.classList.remove("bad");
+        openApp(false);
+        window.scrollTo({top: 0, behavior: "auto"});
+        return;
+      }
+      err.hidden = false;
+      lock.classList.remove("bad");
+      void lock.offsetWidth;
+      lock.classList.add("bad");
+      if (navigator.vibrate) { try { navigator.vibrate([90, 60, 90]); } catch (e) {} }
+      inp.value = "";
+      inp.focus();
+    });
+    inp.addEventListener("input", function(){ err.hidden = true; lock.classList.remove("bad"); });
+  })();
+
   // ---------- arranque ----------
+  var remembered = false;
+  try { remembered = localStorage.getItem(GATE_KEY) === "1"; } catch (e) {}
+  if (remembered) openApp(true);
+
   load();
   fillCard();
   renderBoard();
