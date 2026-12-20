@@ -242,7 +242,10 @@
   .topen{font-size:15px;font-weight:900;letter-spacing:-.01em;margin:0 0 5px;animation:fadeUp .4s ease-out both .16s}
   .tday{font-size:12.5px;color:#D7D2CA;font-weight:700;margin:0;animation:fadeUp .4s ease-out both .24s}
   .tday b{color:#FFD34D}
-  .tsub{margin:13px 0 0;padding-top:11px;border-top:1px solid #2C3037;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8E8C99;font-weight:800;animation:fadeUp .45s ease-out both .36s}
+  .tbtn{display:block;width:100%;height:48px;margin:15px 0 0;border:0;border-radius:14px;background:#FFD34D;color:#16181D;
+    font-family:inherit;font-size:15px;font-weight:900;letter-spacing:.01em;animation:fadeUp .45s ease-out both .36s;
+    box-shadow:0 8px 20px rgba(255,211,77,.22);transition:transform .12s ease}
+  .tbtn:active{transform:scale(.97)}
   .tcard.v1{animation:tZoomIn .34s cubic-bezier(.2,.7,.3,1) both}
   .tcard.v2{animation:tFlipIn .48s cubic-bezier(.2,.7,.3,1) both}
   .tcard.v3{animation:tSlideUp .4s cubic-bezier(.2,.7,.3,1) both}
@@ -408,7 +411,7 @@
     <div class="tdoor" id="tDoorN">1</div>
     <p class="topen">Felicidades <span id="tName">Santiago</span></p>
     <p class="tday">abre el d&iacute;a <b id="tDayN">1</b> de tu calendario de adviento</p>
-    <p class="tsub" id="tSub">Prueba siguiente</p>
+    <button class="tbtn" id="tGo" type="button">Siguiente</button>
   </div>
 </div>
 
@@ -796,31 +799,42 @@
   var transEl = document.getElementById("trans"), transBusy = false;
   var VAR = ["v1", "v2", "v3", "v4", "v5"];
 
+  var pendiente = null;
+
   function jugarTransicion(i, target){
     var w = state.wins[i], nom = w === "s" ? "Santiago" : "Josefa";
-    if (reduced || !transEl) {
-      if (target < 0) showFinal(true); else swapTo(target, 1);
-      return;
-    }
+    pendiente = target;
+    if (reduced || !transEl) { avanzar(); return; }
     var v = i % VAR.length;
     var tc = transEl.querySelector(".tcard");
     tc.className = "tcard " + VAR[v];
     document.getElementById("tDoorN").textContent = i + 1;
     document.getElementById("tName").textContent = nom;
     document.getElementById("tDayN").textContent = i + 1;
-    document.getElementById("tSub").textContent = target < 0 ? "Resultado final" : "Prueba siguiente";
+    document.getElementById("tGo").textContent = target < 0 ? "Ver resultado" : "Siguiente";
     transEl.hidden = false;
     transEl.classList.remove("away");
     transBusy = true;
     if (v === 1 || v === 3) confetti(30);
-    setTimeout(function(){
-      transEl.classList.add("away");
-      setTimeout(function(){
-        transEl.hidden = true; transEl.classList.remove("away"); transBusy = false;
-      }, 230);
-      if (target < 0) showFinal(true); else swapTo(target, 1);
-    }, 1300);
   }
+
+  function avanzar(){
+    var target = pendiente;
+    pendiente = null;
+    if (target == null) return;
+    if (target < 0) { transBusy = false; showFinal(true); return; }
+    if (!transEl || transEl.hidden) { transBusy = false; swapTo(target, 1); return; }
+    transEl.classList.add("away");
+    setTimeout(function(){
+      transEl.hidden = true; transEl.classList.remove("away"); transBusy = false;
+    }, 230);
+    swapTo(target, 1);
+  }
+
+  document.getElementById("tGo").addEventListener("click", function(){
+    if (!transBusy) return;
+    avanzar();
+  });
 
   // ---------- castigo: redoble sintetizado (Web Audio, sin archivos) ----------
   var AC = null, NOISE = null, castTimers = [], castSrcs = [];
@@ -1040,18 +1054,34 @@
     detbtn.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  function reset(){
-    if (!confirm("¿Borrar los puntos y empezar de cero?")) return;
+  function resetPuntos(){
     for (var i = 0; i < N; i++) state.wins[i] = null;
     state.cur = 0;
+    pendiente = null;
+    if (transEl) { transEl.hidden = true; transEl.classList.remove("away"); transBusy = false; }
     save();
     showCard();
     fillCard();
     renderBoard();
     window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
   }
-  document.getElementById("reset").addEventListener("click", reset);
-  document.getElementById("reva").addEventListener("click", reset);
+
+  function resetTodo(){
+    if (!confirm("¿Empezar de cero? Vuelve a la pantalla de la clave.")) return;
+    resetPuntos();
+    try { localStorage.removeItem(KEY); localStorage.removeItem(GATE_KEY); } catch (e) {}
+    var app = document.getElementById("app"), g = document.getElementById("gate");
+    if (app) app.hidden = true;
+    if (g) g.hidden = false;
+    var inp = document.getElementById("pin"), err = document.getElementById("lkErr");
+    if (inp) inp.value = "";
+    if (err) err.hidden = true;
+    window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    if (inp) setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 260);
+  }
+
+  document.getElementById("reset").addEventListener("click", resetTodo);
+  document.getElementById("reva").addEventListener("click", resetPuntos);
   document.getElementById("cReplay").addEventListener("click", function(){
     var p = castigoParts();
     p.rev.hidden = true; p.tag.hidden = false; p.tag.textContent = "El castigo para el perdedor es...";
